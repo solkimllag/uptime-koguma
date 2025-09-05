@@ -77,7 +77,9 @@ func Koguma() {
 func SendHeartbeat() error {
 	pushUrl := conf.PushURL
 	if status == "down" {
-		pushUrl = strings.Replace(pushUrl, "up", "down", 1)
+		pushUrl = strings.Replace(pushUrl, "%state%", "down", 1)
+	} else {
+		pushUrl = strings.Replace(pushUrl, "%state%", "on", 1)
 	}
 	resp, err := http.Get(pushUrl)
 	if err != nil {
